@@ -1,8 +1,31 @@
 /* Colores y tipografía */
+/* Tema claro por defecto. */
 :root {
-  --blanco: #ffffff;
-  --negro: #000000;
-  --violeta: #65126d;
+  color-scheme: light;
+  --fondo: #ffffff;
+  --texto: #000000;
+  --acento: #65126d;
+  --borde: #767676;
+}
+
+/* Tema oscuro según la preferencia del sistema, salvo que la persona elija el claro. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-tema="claro"]) {
+    color-scheme: dark;
+    --fondo: #121212;
+    --texto: #f2f2f2;
+    --acento: #d9a6e0;
+    --borde: #8c8c8c;
+  }
+}
+
+/* Tema oscuro elegido con el botón. */
+:root[data-tema="oscuro"] {
+  color-scheme: dark;
+  --fondo: #121212;
+  --texto: #f2f2f2;
+  --acento: #d9a6e0;
+  --borde: #8c8c8c;
 }
 
 * {
@@ -11,8 +34,8 @@
 
 body {
   margin: 0;
-  background-color: var(--blanco);
-  color: var(--negro);
+  background-color: var(--fondo);
+  color: var(--texto);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1.125rem;
   line-height: 1.6;
@@ -27,9 +50,9 @@ body {
   inset-block-start: 0.75rem;
   inset-inline-start: 0.75rem;
   padding: 0.75rem 1rem;
-  background-color: var(--violeta);
-  color: var(--blanco);
-  border: 0.1875rem solid var(--blanco);
+  background-color: var(--acento);
+  color: var(--fondo);
+  border: 0.1875rem solid var(--fondo);
   border-radius: 0.5rem;
   font-weight: 700;
   text-decoration: underline;
@@ -39,7 +62,7 @@ body {
 .saltar-contenido:focus,
 .saltar-contenido:focus-visible {
   transform: translateY(0);
-  outline: 0.1875rem solid var(--negro);
+  outline: 0.1875rem solid var(--texto);
   outline-offset: 0.1875rem;
 }
 
@@ -52,13 +75,39 @@ body {
 
 .cabecera {
   padding-block: 1.25rem;
-  border-bottom: 0.25rem solid var(--violeta);
+  border-bottom: 0.25rem solid var(--acento);
+}
+
+.cabecera-interior {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
 .nombre {
   font-size: 1.25rem;
   font-weight: bold;
   margin: 0;
+}
+
+/* Botón para cambiar entre tema claro y oscuro. Empieza oculto y JavaScript lo muestra. */
+.cambiar-tema {
+  min-block-size: 2.75rem;
+  padding: 0.5rem 1rem;
+  font: inherit;
+  font-weight: 700;
+  color: var(--texto);
+  background-color: var(--fondo);
+  border: 0.125rem solid var(--texto);
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.cambiar-tema[aria-pressed="true"] {
+  background-color: var(--texto);
+  color: var(--fondo);
 }
 
 main {
@@ -73,7 +122,7 @@ h1, h2, h3 {
 
 h1 {
   font-size: 2.25rem;
-  color:var(--violeta)
+  color: var(--acento);
 }
 
 h2 {
@@ -82,7 +131,7 @@ h2 {
 
 h3 {
   font-size: 1.25rem;
-  color: var(--violeta);
+  color: var(--acento);
 }
 
 p {
@@ -106,7 +155,7 @@ h2::after {
   width: 4rem;
   height: 0.25rem;
   margin-block-start: 0.5rem;
-  background: var(--violeta);
+  background: var(--acento);
 }
 
 .proyectos {
@@ -120,7 +169,7 @@ h2::after {
 
 .proyectos li {
   min-width: 0;
-  border: 1px solid #767676;
+  border: 1px solid var(--borde);
   border-radius: 0.75rem;
   overflow: hidden;
 }
@@ -133,9 +182,10 @@ h2::after {
   object-fit: cover;
 }
 
+/* La captura de Retomo conserva fondo claro para mantener su aspecto original. */
 .proyectos li:first-child .proyecto-imagen {
   object-fit: contain;
-  background: var(--blanco);
+  background: #ffffff;
 }
 
 .proyecto-texto {
@@ -143,7 +193,7 @@ h2::after {
 }
 
 .proyectos h3 {
-  color: var(--violeta);
+  color: var(--acento);
 }
 
 .proyectos p {
@@ -153,7 +203,7 @@ h2::after {
 /* Foco visible en controles de teclado y destino del enlace de salto. */
 :focus-visible,
 #contenido:focus {
-  outline: 0.1875rem solid var(--violeta);
+  outline: 0.1875rem solid var(--acento);
   outline-offset: 0.1875rem;
 }
 
