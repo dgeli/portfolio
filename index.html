@@ -4,12 +4,24 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Portfolio de Daniela</title>
+  <script>
+    /* Aplica antes de pintar la página la elección guardada, para evitar parpadeo. */
+    (function () {
+      try {
+        var tema = localStorage.getItem('tema');
+        if (tema === 'claro' || tema === 'oscuro') {
+          document.documentElement.dataset.tema = tema;
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
   <header class="cabecera">
-    <div class="contenedor">
+    <div class="contenedor cabecera-interior">
       <p class="nombre">Daniela Marina Geli</p>
+      <button type="button" class="cambiar-tema" aria-pressed="false" hidden>Modo oscuro</button>
     </div>
   </header>
 
@@ -42,5 +54,39 @@
       </li>
     </ul>
   </main>
+  <script>
+    /* Botón de tema: sin JavaScript queda oculto y la página sigue el tema del sistema. */
+    (function () {
+      var raiz = document.documentElement;
+      var boton = document.querySelector('.cambiar-tema');
+      var preferenciaOscura = window.matchMedia('(prefers-color-scheme: dark)');
+
+      function esOscuro() {
+        return raiz.dataset.tema ? raiz.dataset.tema === 'oscuro' : preferenciaOscura.matches;
+      }
+
+      function actualizarBoton() {
+        boton.setAttribute('aria-pressed', String(esOscuro()));
+      }
+
+      boton.hidden = false;
+      actualizarBoton();
+
+      boton.addEventListener('click', function () {
+        var nuevo = esOscuro() ? 'claro' : 'oscuro';
+        raiz.dataset.tema = nuevo;
+        try {
+          localStorage.setItem('tema', nuevo);
+        } catch (e) {}
+        actualizarBoton();
+      });
+
+      preferenciaOscura.addEventListener('change', function () {
+        if (!raiz.dataset.tema) {
+          actualizarBoton();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>
